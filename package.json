@@ -1,0 +1,39 @@
+{
+  "name": "dsh-session-delete",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: add a \"Delete session\" (删除会话) action to the session context menu, next to rename / fork / archive. Host half serves the delete endpoint and cleans the log, projection cache and workspace accounting; client half injects the menu item and the risk-consent dialog.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness"
+  ],
+  "files": [
+    "src/",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.7"
+  }
+}

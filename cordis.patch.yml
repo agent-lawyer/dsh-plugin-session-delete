@@ -1,0 +1,6 @@
+# dsh-session-delete bundle layer: inserts the session-delete plugin row.
+# Installed via `dsh plugin --profile <name> add file:<path>`; the row id stays
+# stable so re-adds and profile patches can target it.
+- insert:
+    - id: session-delete
+      name: 'dsh-session-delete'
